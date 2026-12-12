@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<!-- =========================================================================
+     ARCHIVO: inventario.html
+     PROYECTO: Cosmeth Stylos POS - Sistema de Punto de Venta e Inventarios
+     AUTOR: Gerson Alejandro Gasca Martínez - SENA ADSO (Ficha 3235887)
+     ========================================================================= -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventario | COSMETH STYLOS – Sistema POS</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+</head>
+<body>
+  <!-- Barra de navegación superior -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="hamburger-btn" onclick="toggleSidebar()" aria-label="Menú">☰</button>
+      <span class="topbar-brand">COSMETH STYLOS – Sistema POS</span>
+    </div>
+    <div class="topbar-right">
+      <div class="user-pill">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#333"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+        <span class="u-name" id="topbarUserLabel">Usuario</span>
+        <span>⌄</span>
+      </div>
+      <button class="btn-logout-outline" onclick="CosmethAPI.logout()">Logout</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- Menú lateral de navegación entre módulos -->
+    <aside class="sidebar" id="sidebar">
+      <a id="navInicio" href="dashboard.html" class="sidebar-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg> <span>Inicio</span></a>
+      <a id="navProductos" href="productos.html" class="sidebar-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg> <span>Productos</span></a>
+      <a id="navInventario" href="inventario.html" class="sidebar-item active"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><rect x="9" y="13" width="6" height="9"/></svg> <span>Inventario</span></a>
+      <a id="navClientes" href="clientes.html" class="sidebar-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg> <span>Clientes</span></a>
+      <a id="navVentas" href="ventas.html" class="sidebar-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg> <span>Ventas</span></a>
+      <a id="navReportes" href="reportes.html" class="sidebar-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg> <span>Reportes</span></a>
+      <a id="navUsuarios" href="usuarios.html" class="sidebar-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg> <span>Usuarios</span></a>
+    </aside>
+
+    <!-- Área principal de contenido -->
+    <div class="main-column">
+      <main class="page-body">
+        <div class="header-bar">
+          <h1 class="h1-page">Inventario</h1>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <button class="btn-pink" onclick="movimientoPorCodigo('entrada')">↑ Entrada</button>
+            <button class="btn-pink" onclick="movimientoPorCodigo('salida')">↓ Salida</button>
+            <button class="btn-pink" onclick="cargarInventario()">↻ Actualizar</button>
+          </div>
+        </div>
+
+        <div class="search-centered-wrap">
+          <div class="search-input-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="buscarInv" placeholder="Buscar producto..." oninput="renderInventario()">
+          </div>
+        </div>
+
+        <div class="white-table-box">
+          <table>
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Producto</th>
+                <th>Stock actual</th>
+                <th>Stock mínimo</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tablaInventarioBody"></tbody>
+          </table>
+        </div>
+
+        <div class="stock-low-box">
+          <h3>Productos con stock bajo</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Producto</th>
+                <th>Stock actual</th>
+                <th>Stock mínimo</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tablaStockBajoBody"></tbody>
+          </table>
+        </div>
+      </main>
+      <footer class="footer-bar">
+        © 2026 Cosmeth Stylos | Soporte Técnico: +57 350 884 50 12 | Panel Inventario - v1.0
+      </footer>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+  <script>
+    // Verifico sesión activa antes de cargar el módulo
+    CosmethAPI.checkAuth();
+    let invProductos = [];
+    async function cargarInventario() {
+      const res = await fetch('php/obtener_productos.php');
+      const d = await res.json();
+      if (d.status === 'success') {
+        invProductos = d.productos;
+        renderInventario();
+      }
+    }
+    function renderInventario() {
+      const q = document.getElementById('buscarInv').value.toLowerCase();
+      const tb = document.getElementById('tablaInventarioBody');
+      const tbBajo = document.getElementById('tablaStockBajoBody');
+      tb.innerHTML = '';
+      tbBajo.innerHTML = '';
+      invProductos.forEach(p => {
+        const bajo = Number(p.stock_actual) <= Number(p.stock_minimo);
+        if (p.codigo_barras.toLowerCase().includes(q) || p.nombre.toLowerCase().includes(q)) {
+          tb.innerHTML += `
+            <tr>
+              <td>${p.codigo_barras}</td>
+              <td>${p.nombre}</td>
+              <td>${p.stock_actual}</td>
+              <td>${p.stock_minimo}</td>
+              <td>${bajo ? '<span class="status-bajo">⚠️ Bajo</span>' : '<span class="status-ok"><span class="green-dot"></span> OK</span>'}</td>
+              <td style="display:flex; gap:6px;">
+                <button class="btn-edit-pink-outline" onclick="ajustarStockID(${p.id_producto}, 'entrada', 1)">+1</button>
+                <button class="btn-vino" onclick="ajustarStockID(${p.id_producto}, 'salida', 1)">-1</button>
+              </td>
+            </tr>`;
+        }
+        if (bajo) {
+          tbBajo.innerHTML += `
+            <tr>
+              <td>${p.codigo_barras}</td>
+              <td>${p.nombre}</td>
+              <td>${p.stock_actual}</td>
+              <td>${p.stock_minimo}</td>
+              <td><span class="status-bajo">⚠️ Bajo</span></td>
+              <td><button class="btn-vino" onclick="ajustarStockID(${p.id_producto}, 'entrada', 5)">✎ Reponer +5</button></td>
+            </tr>`;
+        }
+      });
+    }
+    async function ajustarStockID(id_producto, tipo, cantidad) {
+      const res = await fetch('php/inventario_movimiento.php', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id_producto, tipo, cantidad })
+      });
+      const r = await res.json();
+      if (r.status === 'success') cargarInventario(); else alert(r.message);
+    }
+    async function movimientoPorCodigo(tipo) {
+      const codigo = prompt(`Código del producto para ${tipo.toUpperCase()}:`);
+      if (!codigo) return;
+      const cantidad = Number(prompt(`Cantidad de ${tipo}:`, '5'));
+      if (!cantidad || cantidad <= 0) return;
+      const res = await fetch('php/inventario_movimiento.php', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ codigo, tipo, cantidad })
+      });
+      const r = await res.json();
+      alert(r.message);
+      if (r.status === 'success') cargarInventario();
+    }
+    cargarInventario();
+  </script>
+</body>
+</html>

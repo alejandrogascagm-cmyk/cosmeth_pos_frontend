@@ -1,24 +1,40 @@
 <?php
-// [VALIDADO CON TU BD / ESTRUCTURA LOCAL]
-// Columnas exactas de phpMyAdmin: id_producto, codigo_barras, nombre, precio_venta, stock_actual
-
+// =========================================================================
+// ARCHIVO: php/obtener_productos.php
+// DESCRIPCIÓN: Lista todos los productos de MySQL para React JS e Inventario
+// =========================================================================
 header("Content-Type: application/json; charset=UTF-8");
 require_once "db.php";
 
-// Mapeamos los nombres de la BD para que coincidan con la vista
-$sql = "SELECT id_producto AS id, codigo_barras AS codigo, nombre, precio_venta AS precio, stock_actual AS stock FROM productos";
-$result = $conn->query($sql);
+// Consulto los productos uniendo el nombre de su categoría
+$sql = "SELECT p.id_producto, p.codigo_barras, p.nombre, p.descripcion, p.precio_costo, p.precio_venta, 
+               p.stock_actual, p.stock_minimo, p.id_categoria, COALESCE(c.nombre, 'General') AS categoria_nombre
+        FROM productos p
+        LEFT JOIN categorias c ON p.id_categoria = c.id_categoria
+        ORDER BY p.id_producto ASC";
 
-$productos = array();
-
-if ($result && $result->num_rows > 0) {
-    while($row = $result->fetch_assoc()) {
-        $row['precio'] = floatval($row['precio']);
-        $row['stock'] = intval($row['stock']);
+$res = $conn->query($sql);
+$productos = [];
+if ($res) {
+    while ($row = $res->fetch_assoc()) {
         $productos[] = $row;
     }
 }
 
-echo json_encode($productos, JSON_UNESCAPED_UNICODE);
+// También envío las categorías disponibles para los formularios
+$cats = [];
+$rc = $conn->query("SELECT id_categoria, nombre FROM categorias ORDER BY id_categoria ASC");
+if ($rc) {
+    while ($c = $rc->fetch_assoc()) {
+        $cats[] = $c;
+    }
+}
+
+echo json_encode([
+    "status" => "success",
+    "productos" => $productos,
+    "categorias" => $cats
+]);
+
 $conn->close();
 ?>

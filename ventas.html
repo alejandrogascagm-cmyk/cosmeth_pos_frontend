@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<!-- =========================================================================
+     ARCHIVO: ventas.html
+     PROYECTO: Cosmeth Stylos POS - Sistema de Punto de Venta e Inventarios
+     AUTOR: Gerson Alejandro Gasca Martínez - SENA ADSO (Ficha 3235887)
+     ========================================================================= -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nueva Venta | COSMETH STYLOS – Sistema POS</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+</head>
+<body>
+  <!-- Barra de navegación superior -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="hamburger-btn" onclick="toggleSidebar()" aria-label="Menú">☰</button>
+      <span class="topbar-brand">COSMETH STYLOS – Sistema POS</span>
+    </div>
+    <div class="topbar-right">
+      <div class="user-pill">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#333"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+        <span class="u-name" id="topbarUserLabel">Usuario</span>
+        <span>⌄</span>
+      </div>
+      <button class="btn-logout-outline" onclick="CosmethAPI.logout()">Logout</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- Menú lateral de navegación entre módulos -->
+    <aside class="sidebar" id="sidebar">
+      <a id="navInicio" href="dashboard.html" class="sidebar-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg> <span>Inicio</span></a>
+      <a id="navProductos" href="productos.html" class="sidebar-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg> <span>Productos</span></a>
+      <a id="navInventario" href="inventario.html" class="sidebar-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><rect x="9" y="13" width="6" height="9"/></svg> <span>Inventario</span></a>
+      <a id="navClientes" href="clientes.html" class="sidebar-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg> <span>Clientes</span></a>
+      <a id="navVentas" href="ventas.html" class="sidebar-item active"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg> <span>Ventas</span></a>
+      <a href="ventas.html" class="sidebar-subitem">Nueva</a>
+      <a id="navReportes" href="reportes.html" class="sidebar-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg> <span>Reportes</span></a>
+      <a id="navUsuarios" href="usuarios.html" class="sidebar-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg> <span>Usuarios</span></a>
+    </aside>
+
+    <!-- Área principal de contenido -->
+    <div class="main-column">
+      <main class="page-body">
+        <div class="header-bar">
+          <h1 class="h1-page">Nueva Venta</h1>
+          <div style="display:flex; align-items:center; gap:14px;">
+            <span style="font-size:1.25rem; color:#222;">Cliente</span>
+            <a href="clientes.html" class="btn-pink">+ Nuevo Cliente</a>
+          </div>
+        </div>
+
+        <div class="venta-top-grid">
+          <div class="venta-input-pill">
+            <span>🔍</span>
+            <select id="selectProductoVenta"></select>
+            <button class="btn-pink" style="padding:6px 14px;" onclick="agregarAlCarrito()">+ Agregar</button>
+          </div>
+          <div class="venta-input-pill">
+            <span>👤</span>
+            <select id="selectClienteVenta"></select>
+          </div>
+        </div>
+
+        <div class="white-table-box" style="border-radius:14px 14px 0 0;">
+          <table>
+            <thead>
+              <tr>
+                <th>Producto</th>
+                <th class="th-pink-group">Cantidad</th>
+                <th class="th-pink-group">Precio</th>
+                <th class="th-pink-group">Subtotal</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="carritoBody"></tbody>
+          </table>
+        </div>
+
+        <div class="venta-bottom-panel">
+          <div class="totales-col">
+            <div class="totales-line"><span>Subtotal:</span><strong id="posSubtotal">$ 0</strong></div>
+            <div class="totales-line"><span>Descuento:</span><strong>$ 0</strong></div>
+            <div class="total-final-line"><span>Total:</span><span id="posTotal">$ 0</span></div>
+          </div>
+
+          <div>
+            <div style="font-size:1.05rem; color:#222;">Forma de Pago</div>
+            <div class="pago-cards">
+              <div class="pago-option selected" onclick="selPago(this, 'Efectivo')">
+                <div style="font-size:1.3rem;">💵</div>
+                <div style="font-size:0.86rem; margin-top:4px;">Efectivo</div>
+              </div>
+              <div class="pago-option" onclick="selPago(this, 'Tarjeta')">
+                <div style="font-size:1.3rem;">💳</div>
+                <div style="font-size:0.86rem; margin-top:4px;">Tarjeta</div>
+              </div>
+              <div class="pago-option" onclick="selPago(this, 'Transferencia')">
+                <div style="font-size:1.3rem;">🏛️</div>
+                <div style="font-size:0.86rem; margin-top:4px;">Transferencia</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <button class="btn-pink" style="padding:12px 24px; font-size:1.02rem;" onclick="registrarVenta()">🧾 Registrar Venta</button>
+            <button class="btn-dark-cancel" onclick="carrito = []; renderCarrito();">Cancelar</button>
+          </div>
+        </div>
+      </main>
+      <footer class="footer-bar">
+        © 2026 Cosmeth Stylos | Soporte Técnico: +57 350 884 50 12 | Panel Ventas - v1.0
+      </footer>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+  <script>
+    // Verifico sesión activa antes de cargar el módulo
+    CosmethAPI.checkAuth();
+    let posProductos = [];
+    let carrito = [];
+    let metodoPago = 'Efectivo';
+
+    async function cargarDatosPOS() {
+      const [rp, rc] = await Promise.all([
+        fetch('php/obtener_productos.php').then(r => r.json()),
+        fetch('php/clientes.php').then(r => r.json())
+      ]);
+      if (rp.status === 'success') {
+        posProductos = rp.productos;
+        document.getElementById('selectProductoVenta').innerHTML = posProductos.map((p, i) =>
+          `<option value="${i}">${p.codigo_barras} - ${p.nombre} (${CosmethAPI.formatCOP(p.precio_venta)} | Stock: ${p.stock_actual})</option>`
+        ).join('');
+      }
+      if (rc.status === 'success') {
+        document.getElementById('selectClienteVenta').innerHTML = rc.clientes.map(c =>
+          `<option value="${c.id_cliente}">${c.nombre} ${c.apellido} (${c.cedula_nit})</option>`
+        ).join('');
+      }
+    }
+    function selPago(el, metodo) {
+      metodoPago = metodo;
+      document.querySelectorAll('.pago-option').forEach(b => b.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+    function agregarAlCarrito() {
+      const idx = Number(document.getElementById('selectProductoVenta').value);
+      const prod = posProductos[idx];
+      if (!prod || Number(prod.stock_actual) <= 0) return alert('Producto sin stock disponible.');
+      const ex = carrito.find(c => c.id_producto === prod.id_producto);
+      if (ex) {
+        if (ex.cantidad + 1 > Number(prod.stock_actual)) return alert('Supera el stock disponible.');
+        ex.cantidad += 1;
+      } else {
+        carrito.push({
+          id_producto: prod.id_producto,
+          nombre: prod.nombre,
+          precio_venta: Number(prod.precio_venta),
+          cantidad: 1,
+          stock_max: Number(prod.stock_actual)
+        });
+      }
+      renderCarrito();
+    }
+    function cambiarCant(idx, delta) {
+      const nueva = carrito[idx].cantidad + delta;
+      if (nueva > carrito[idx].stock_max) return alert('No hay suficiente stock.');
+      carrito[idx].cantidad = nueva;
+      if (carrito[idx].cantidad <= 0) carrito.splice(idx, 1);
+      renderCarrito();
+    }
+    function renderCarrito() {
+      const tb = document.getElementById('carritoBody');
+      tb.innerHTML = '';
+      let total = 0;
+      carrito.forEach((item, idx) => {
+        const sub = item.precio_venta * item.cantidad;
+        total += sub;
+        tb.innerHTML += `
+          <tr>
+            <td>${item.nombre}</td>
+            <td>${item.cantidad}</td>
+            <td>${CosmethAPI.formatCOP(item.precio_venta)}</td>
+            <td>${CosmethAPI.formatCOP(sub)}</td>
+            <td style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn-edit-pink-solid" onclick="carrito.splice(${idx},1); renderCarrito();">🗑 Eliminar</button>
+              <button class="btn-vino" onclick="cambiarCant(${idx}, -1)">-</button>
+              <button class="btn-vino" onclick="cambiarCant(${idx}, 1)">+ Ajustar Cantidad</button>
+            </td>
+          </tr>`;
+      });
+      document.getElementById('posSubtotal').textContent = CosmethAPI.formatCOP(total);
+      document.getElementById('posTotal').textContent = CosmethAPI.formatCOP(total);
+    }
+    async function registrarVenta() {
+      if (carrito.length === 0) return alert('Agregue al menos un producto.');
+      const id_cliente = Number(document.getElementById('selectClienteVenta').value);
+      const res = await fetch('php/registrar_venta.php', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id_cliente, metodo_pago: metodoPago, items: carrito })
+      });
+      const r = await res.json();
+      if (r.status === 'success') {
+        alert(`✅ Venta ${r.folio} registrada con éxito.
+Total: ${CosmethAPI.formatCOP(r.monto_total)}
+Pago: ${metodoPago}`);
+        carrito = [];
+        renderCarrito();
+        cargarDatosPOS();
+      } else {
+        alert('Error: ' + r.message);
+      }
+    }
+    cargarDatosPOS();
+  </script>
+</body>
+</html>

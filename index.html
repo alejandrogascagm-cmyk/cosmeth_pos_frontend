@@ -1,93 +1,104 @@
 <!DOCTYPE html>
 <html lang="es">
-
+<!-- =========================================================================
+     ARCHIVO: index.html (Pantalla de Inicio de Sesión)
+     AUTOR: Gerson Alejandro Gasca Martínez - SENA ADSO (Ficha 3235887)
+     ========================================================================= -->
 <head>
-    <!-- Declaración del conjunto de caracteres estándar (UTF-8) para soportar tildes y caracteres especiales -->
-    <meta charset="UTF-8">
-
-    <!-- Configuración para que la interfaz sea Responsive y se adapte al ancho de pantalla de celulares y tablets -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Cosmeth Stylos - Iniciar Sesión</title>
-
-    <!-- INCLUSIÓN DE RECURSOS EXTERNOS (CDN) -->
-    <!-- Framework Bootstrap 5: Utilizado para la grilla responsive y componentes base de diseño -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Librería FontAwesome: Proporciona los iconos vectoriales de la interfaz (usuario, candado, etc.) -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- ARCHIVO DE ESTILOS PROPIO -->
-    <!-- Conexión con la hoja de estilos personalizada respetando la arquitectura de carpetas assets/css/ -->
-    <link rel="stylesheet" href="assets/css/styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sesión | COSMETH STYLOS</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
 </head>
-
 <body>
+  <main class="login-page">
+    <!-- Encabezado con identidad visual Cosmeth Stylos -->
+    <div class="login-logo-area">
+      <h1>COSMETH STYLOS</h1>
+      <svg width="46" height="36" viewBox="0 0 64 48" fill="none" stroke="#2b2b2b" stroke-width="2">
+        <path d="M12 16h12l-2 10H14l-2-10z"/><path d="M13 8v8M16 7v9M19 7v9M22 8v8"/>
+        <rect x="11" y="32" width="14" height="10" rx="2"/><line x1="11" y1="36" x2="25" y2="36"/>
+        <line x1="32" y1="8" x2="32" y2="42"/><path d="M30 8l2-4 2 4"/>
+        <path d="M42 10h10l-3 12h-4l-3-12z"/><line x1="47" y1="22" x2="47" y2="42"/>
+      </svg>
+    </div>
 
-    <!-- CONTENEDOR PRINCIPAL SEMÁNTICO (<main>) -->
-    <!-- 'login-card' aplica el diseño de tarjeta; 'text-center' centra los elementos dinámicos -->
-    <main class="login-card text-center">
+    <!-- Tarjeta blanca de autenticación -->
+    <section class="login-card">
+      <h2>Iniciar Sesión</h2>
+      <p class="sub">Sistema POS Cosmética y Estilo</p>
 
-        <!-- SECCIÓN 1: ENCABEZADO DE MARCA E IDENTIDAD VISUAL -->
-        <header class="mb-4">
-            <!-- Icono distintivo del negocio Cosmeth Stylos -->
-            <i class="fa-solid fa-pump-soap brand-icon mb-2"></i>
-            <!-- Título principal con la marca institucional -->
-            <h1 class="brand-title h4">COSMETH STYLOS</h1>
-            <p class="text-muted small">Sistema POS Cosmética y Estilo</p>
-        </header>
-
-        <!-- Título secundario del módulo actual -->
-        <h2 class="h5 mb-4 text-secondary">Iniciar Sesión</h2>
-
-        <!-- SECCIÓN 2: COMPONENTE DE ALERTA DINÁMICA -->
-        <!-- Oculto por defecto mediante CSS ('display: none'). JavaScript lo activa si existen errores de validación -->
-        <div id="errorAlert" class="alert alert-error p-2 mb-3" role="alert">
-            <i class="fa-solid fa-triangle-exclamation me-1"></i>
-            <!-- Span donde JavaScript inyectará dinámicamente el texto descriptivo del error -->
-            <span id="errorMessage">Mensaje de error</span>
+      <form id="loginForm">
+        <!-- Campo Usuario -->
+        <div class="pill-field">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#2b2b2b"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+          <div class="field-content">
+            <label for="usuario">Usuario</label>
+            <input type="text" id="usuario" placeholder="Nombre de Usuario" required>
+          </div>
         </div>
 
-        <!-- SECCIÓN 3: FORMULARIO DE AUTENTICACIÓN -->
-        <!-- 'novalidate' deshabilita las alertas por defecto del navegador para usar nuestras validaciones de JS -->
-        <form id="loginForm" novalidate>
+        <!-- Campo Contraseña con botón para mostrar/ocultar -->
+        <div class="pill-field">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#2b2b2b"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4" fill="none" stroke="#2b2b2b" stroke-width="2"/></svg>
+          <div class="field-content">
+            <label for="password">Contraseña</label>
+            <input type="password" id="password" placeholder="********" required>
+          </div>
+          <button type="button" class="eye-btn" onclick="togglePass()" aria-label="Mostrar contraseña">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2b2b2b" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+          </button>
+        </div>
 
-            <!-- Campo 1: Usuario -->
-            <div class="mb-3 text-start">
-                <label for="usuario" class="form-label text-muted small fw-bold">Usuario</label>
-                <div class="input-group">
-                    <span class="input-group-text bg-light"><i class="fa-solid fa-user text-muted"></i></span>
-                    <input type="text" class="form-control" id="usuario" placeholder="Nombre de usuario" required>
-                </div>
-            </div>
+        <p id="loginError" style="color:#dc2626; font-size:0.86rem; margin-bottom:8px; display:none;"></p>
 
-            <!-- Campo 2: Contraseña -->
-            <div class="mb-4 text-start">
-                <label for="password" class="form-label text-muted small fw-bold">Contraseña</label>
-                <div class="input-group">
-                    <span class="input-group-text bg-light"><i class="fa-solid fa-lock text-muted"></i></span>
-                    <input type="password" class="form-control" id="password" placeholder="******" required>
-                </div>
-            </div>
+        <button type="submit" class="btn-ingresar">INGRESAR</button>
+      </form>
 
-            <!-- Botón de Envío (Submit) -->
-            <button type="submit" class="btn btn-rosa w-100 mb-3">
-                <i class="fa-solid fa-right-to-bracket me-2"></i>INGRESAR
-            </button>
-        </form>
+      <a href="#" class="forgot-text" onclick="alert('Contacte al Administrador o Soporte Técnico (+57 350 884 50 12).'); return false;">
+        <span>¿Olvidaste</span> tu contraseña?
+      </a>
 
-        <!-- Enlace auxiliar para recuperación de credenciales -->
-        <a href="#" class="text-decoration-none small text-muted">¿Olvidaste tu contraseña?</a>
+      <div class="login-bottom-copy">
+        © 2026 Cosmeth Stylos | Soporte Técnico: +57 350 884 50 12
+      </div>
+    </section>
+  </main>
 
-        <!-- SECCIÓN 4: PIE DE PÁGINA DEL MÓDULO (FOOTER) -->
-        <footer class="mt-4 pt-3 border-top text-muted" style="font-size: 0.75rem;">
-            &copy; 2026 Cosmeth Stylos | Soporte Técnico: +57 350 884 50 12
-        </footer>
-    </main>
+  <script>
+    // Alterna visibilidad de la contraseña
+    function togglePass() {
+      const inp = document.getElementById('password');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
 
-    <!-- INCLUSIÓN DEL SCRIPT MODULAR DE JAVASCRIPT -->
-    <!-- Se ubica al final del <body> para asegurar que todo el HTML esté cargado en memoria antes de ejecutar JS -->
-    <script src="assets/js/login.js"></script>
+    // Envío asíncrono de credenciales hacia php/login.php
+    document.getElementById('loginForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const usuario = document.getElementById('usuario').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const err = document.getElementById('loginError');
+      err.style.display = 'none';
+
+      try {
+        const res = await fetch('php/login.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ usuario, password })
+        });
+        const data = await res.json();
+        if (data.status === 'success') {
+          sessionStorage.setItem('cs_user', JSON.stringify(data.usuario));
+          window.location.href = 'dashboard.html';
+        } else {
+          err.textContent = data.mensaje || 'Credenciales inválidas.';
+          err.style.display = 'block';
+        }
+      } catch (ex) {
+        err.textContent = 'Encienda Apache y MySQL en XAMPP y abra desde http://localhost/cosmeth_pos_frontend/index.html';
+        err.style.display = 'block';
+      }
+    });
+  </script>
 </body>
-
 </html>

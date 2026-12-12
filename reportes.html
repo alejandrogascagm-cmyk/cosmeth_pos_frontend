@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<!-- =========================================================================
+     ARCHIVO: reportes.html
+     PROYECTO: Cosmeth Stylos POS - Sistema de Punto de Venta e Inventarios
+     AUTOR: Gerson Alejandro Gasca Martínez - SENA ADSO (Ficha 3235887)
+     ========================================================================= -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reportes | COSMETH STYLOS – Sistema POS</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+</head>
+<body>
+  <!-- Barra de navegación superior -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="hamburger-btn" onclick="toggleSidebar()" aria-label="Menú">☰</button>
+      <span class="topbar-brand">COSMETH STYLOS – Sistema POS</span>
+    </div>
+    <div class="topbar-right">
+      <div class="user-pill">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#333"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+        <span class="u-name" id="topbarUserLabel">Usuario</span>
+        <span>⌄</span>
+      </div>
+      <button class="btn-logout-outline" onclick="CosmethAPI.logout()">Logout</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- Menú lateral de navegación entre módulos -->
+    <aside class="sidebar" id="sidebar">
+      <a id="navInicio" href="dashboard.html" class="sidebar-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg> <span>Inicio</span></a>
+      <a id="navProductos" href="productos.html" class="sidebar-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg> <span>Productos</span></a>
+      <a id="navInventario" href="inventario.html" class="sidebar-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><rect x="9" y="13" width="6" height="9"/></svg> <span>Inventario</span></a>
+      <a id="navClientes" href="clientes.html" class="sidebar-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg> <span>Clientes</span></a>
+      <a id="navVentas" href="ventas.html" class="sidebar-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg> <span>Ventas</span></a>
+      <a id="navReportes" href="reportes.html" class="sidebar-item active"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg> <span>Reportes</span></a>
+      <a id="navUsuarios" href="usuarios.html" class="sidebar-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg> <span>Usuarios</span></a>
+    </aside>
+
+    <!-- Área principal de contenido -->
+    <div class="main-column">
+      <main class="page-body">
+        <div class="header-bar" style="margin-bottom:10px;">
+          <h1 class="h1-page">Reportes</h1>
+        </div>
+
+        <div class="filtros-reporte-row">
+          <div class="filtro-grupo">
+            <label>Fecha Desde</label>
+            <div class="filtro-box"><input type="date" id="repDesde" value="2026-01-01"></div>
+          </div>
+          <div class="filtro-grupo">
+            <label>Fecha Hasta</label>
+            <div class="filtro-box"><input type="date" id="repHasta" value="2026-12-31"></div>
+          </div>
+          <div class="filtro-grupo">
+            <label>Tipo de Reporte</label>
+            <div class="filtro-box">
+              <select id="repTipo">
+                <option>Ventas, Inventario, Clientes</option>
+                <option>Solo Ventas</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn-pink" onclick="cargarReportes()">🔍 Consultar</button>
+        </div>
+
+        <section class="cards-4-grid">
+          <article class="pink-outline-card">
+            <div class="card-top-row">
+              <span class="pink-sq-icon">📊</span>
+              <div>
+                <div style="font-size:0.9rem;">Ventas del día</div>
+                <div style="font-size:1.45rem; font-weight:700;" id="repVentasDia">$ 0</div>
+              </div>
+            </div>
+            <div style="font-size:0.9rem; font-weight:600;">+5%</div>
+          </article>
+
+          <article class="pink-outline-card">
+            <div class="card-top-row">
+              <span class="pink-sq-icon">📦</span>
+              <div>
+                <div style="font-size:0.9rem;">Ventas del mes</div>
+                <div style="font-size:1.45rem; font-weight:700;" id="repTotalVentas">$ 0</div>
+              </div>
+            </div>
+            <div style="font-size:0.9rem; font-weight:600;">+12%</div>
+          </article>
+
+          <article class="pink-outline-card">
+            <div class="card-top-row">
+              <span class="pink-sq-icon">🔔</span>
+              <div>
+                <div style="font-size:0.9rem;">Productos vendidos</div>
+                <div style="font-size:1.45rem; font-weight:700;" id="repUnidades">0</div>
+              </div>
+            </div>
+            <div style="font-size:0.9rem; font-weight:600;">+8%</div>
+          </article>
+
+          <article class="pink-outline-card">
+            <div class="card-top-row">
+              <span class="pink-sq-icon">🚨</span>
+              <div>
+                <div style="font-size:0.9rem;">Stock bajo</div>
+                <div style="font-size:1.45rem; font-weight:700;" id="repAlertas">0 Alertas</div>
+              </div>
+            </div>
+            <div style="font-size:0.95rem;">✓</div>
+          </article>
+        </section>
+
+        <div class="reportes-bottom-grid">
+          <div class="white-table-box">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID Reporte</th>
+                  <th>Fecha</th>
+                  <th>Tipo</th>
+                  <th>Monto Total</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tablaReportesBody"></tbody>
+            </table>
+          </div>
+
+          <div class="chart-card">
+            <h4>Ventas Semanales</h4>
+            <svg viewBox="0 0 260 150" width="100%" height="155">
+              <line x1="30" y1="125" x2="245" y2="125" stroke="#ccc"/>
+              <rect x="38" y="88" width="18" height="37" fill="#f7c6d4"/>
+              <rect x="68" y="55" width="18" height="70" fill="#f7c6d4"/>
+              <rect x="98" y="75" width="18" height="50" fill="#f7c6d4"/>
+              <rect x="128" y="55" width="18" height="70" fill="#f7c6d4"/>
+              <rect x="158" y="30" width="18" height="95" fill="#f7c6d4"/>
+              <rect x="188" y="86" width="18" height="39" fill="#f7c6d4"/>
+              <polyline fill="none" stroke="#a34863" stroke-width="2.2" points="47,88 77,55 107,75 137,55 167,30 197,86"/>
+              <circle cx="47" cy="88" r="3" fill="#a34863"/><circle cx="77" cy="55" r="3" fill="#a34863"/>
+              <circle cx="107" cy="75" r="3" fill="#a34863"/><circle cx="137" cy="55" r="3" fill="#a34863"/>
+              <circle cx="167" cy="30" r="3" fill="#a34863"/><circle cx="197" cy="86" r="3" fill="#a34863"/>
+              <text x="32" y="140" font-size="10" fill="#333">Lunes</text>
+              <text x="195" y="140" font-size="10" fill="#333">Domingo</text>
+            </svg>
+          </div>
+        </div>
+      </main>
+      <footer class="footer-bar">
+        © 2026 Cosmeth Stylos | Soporte Técnico: +57 350 884 50 12 | Panel Reportes - v1.0
+      </footer>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+  <script>
+    // Verifico sesión activa antes de cargar el módulo
+    CosmethAPI.checkAuth();
+    async function cargarReportes() {
+      const desde = document.getElementById('repDesde').value;
+      const hasta = document.getElementById('repHasta').value;
+      const res = await fetch(`php/obtener_reportes.php?desde=${desde}&hasta=${hasta}`);
+      const d = await res.json();
+      if (d.status === 'success') {
+        document.getElementById('repVentasDia').textContent = CosmethAPI.formatCOP(d.total_periodo);
+        document.getElementById('repTotalVentas').textContent = CosmethAPI.formatCOP(d.total_periodo);
+        document.getElementById('repUnidades').textContent = d.unidades_vendidas;
+        document.getElementById('repAlertas').textContent = d.alertas_stock + ' Alertas';
+        const tb = document.getElementById('tablaReportesBody');
+        tb.innerHTML = d.ventas.map((v, i) => `
+          <tr>
+            <td>${String(i + 1).padStart(2, '0')}</td>
+            <td>${v.fecha_fmt}</td>
+            <td>Ventas (${v.folio})</td>
+            <td>${CosmethAPI.formatCOP(v.monto_total)}</td>
+            <td>${v.estado}</td>
+            <td style="display:flex; gap:6px;">
+              <button class="btn-edit-pink-solid" onclick="alert('Detalle ${v.folio}\nCliente: ${v.cliente}\nMétodo: ${v.metodo_pago}\nTotal: ${CosmethAPI.formatCOP(v.monto_total)}')">Ver Detalle</button>
+              <button class="btn-vino" onclick="window.print()">Exportar</button>
+            </td>
+          </tr>`).join('');
+      }
+    }
+    cargarReportes();
+  </script>
+</body>
+</html>

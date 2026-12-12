@@ -1,22 +1,28 @@
 <?php
-// 1 Datos para acceder a la base de datos de XAMPP
-$host = "localhost";          // Servidor local donde corre XAMPP
-$user = "root";               // Usuario por defecto de MySQL en XAMPP
-$password = "";               // XAMPP viene sin contraseña por defecto
-$database = "cosmeth_stylos_pos"; // Nombre exacto de tu base de datos creada en phpMyAdmin
+// =========================================================================
+// ARCHIVO: php/db.php
+// AUTOR: Gerson Alejandro Gasca Martínez - Ficha 3235887 (SENA ADSO)
+// DESCRIPCIÓN: Conexión principal a la base de datos local MySQL en XAMPP
+// =========================================================================
 
-// 2. Se crea la conexión a la base de datos aplicando la clase nativa 'mysqli' (Programación Orientada a Objetos)
+// 1. Credenciales del servidor local XAMPP
+$host = "localhost";              // Servidor local donde corre Apache y MySQL
+$user = "root";                   // Usuario administrador por defecto en XAMPP
+$password = "";                   // Contraseña vacía por defecto en entorno local
+$database = "cosmeth_stylos_pos"; // Nombre exacto de mi base de datos en phpMyAdmin
+
+// 2. Creo la instancia de conexión usando la clase mysqli orientada a objetos
 $conn = new mysqli($host, $user, $password, $database);
 
-// 3. Se verifica si hubo un error al intentar conectar
+// 3. Verifico si ocurre algún fallo al conectar con MySQL
 if ($conn->connect_error) {
-    // Si hay un fallo, se detiene la ejecución y se muestra el mensaje de error
-    die("Error de conexión a la base de datos: " . $conn->connect_error);
+    header("Content-Type: application/json; charset=UTF-8");
+    die(json_encode([
+        "status" => "error",
+        "mensaje" => "Error de conexión a la base de datos: " . $conn->connect_error
+    ]));
 }
 
-// 4. Se asegura de que los datos recibidos respeten tildes y caracteres especiales en español
+// 4. Configuro utf8mb4 para que las tildes y la letra ñ se guarden bien
 $conn->set_charset("utf8mb4");
-
-// Mensaje de confirmación temporal (sirve para probar la conexión en el navegador)
-// echo "Conexión exitosa a cosmeth_stylos_pos";
 ?>

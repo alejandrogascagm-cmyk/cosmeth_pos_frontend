@@ -1,22 +1,23 @@
 <?php
+// =========================================================================
+// ARCHIVO: php/eliminar_producto.php
+// DESCRIPCIÓN: Elimina un producto por su id_producto en la tabla productos
+// =========================================================================
 header("Content-Type: application/json; charset=UTF-8");
+header("Access-Control-Allow-Methods: POST");
 require_once "db.php";
 
 $data = json_decode(file_get_contents("php://input"), true);
-$id = $data['id_producto'] ?? 0;
+$id_producto = isset($data['id_producto']) ? intval($data['id_producto']) : 0;
 
-if ($id > 0) {
-    $sql = "DELETE FROM productos WHERE id_producto = ?";
-    $stmt = $conn->prepare($sql);
-    $stmt->bind_param("i", $id);
-
-    if ($stmt->execute()) {
-        echo json_encode(["status" => "success", "mensaje" => "Producto eliminado exitosamente"]);
+if ($id_producto > 0) {
+    if ($conn->query("DELETE FROM productos WHERE id_producto = $id_producto") === TRUE) {
+        echo json_encode(["status" => "success", "message" => "Producto eliminado correctamente."]);
     } else {
-        echo json_encode(["status" => "error", "mensaje" => "Error al eliminar en MySQL"]);
+        echo json_encode(["status" => "error", "message" => "No se puede eliminar (tiene ventas asociadas): " . $conn->error]);
     }
 } else {
-    echo json_encode(["status" => "error", "mensaje" => "ID no válido"]);
+    echo json_encode(["status" => "error", "message" => "ID de producto no válido."]);
 }
 $conn->close();
 ?>
